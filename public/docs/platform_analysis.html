@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>platform_analysis</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+    
+    body {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      line-height: 1.6;
+      color: #334155;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background-color: #f8fafc;
+    }
+    
+    .print-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .no-print-zone {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    .btn-print {
+      background-color: #0f172a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+    
+    .btn-print:hover {
+      background-color: #1e293b;
+    }
+    
+    h1 {
+      font-size: 28px;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-top: 0;
+    }
+    
+    h2 {
+      font-size: 20px;
+      color: #1e293b;
+      margin-top: 30px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    
+    h3 {
+      font-size: 16px;
+      color: #334155;
+      margin-top: 20px;
+    }
+    
+    p {
+      margin-bottom: 16px;
+    }
+    
+    ul {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+    
+    li {
+      margin-bottom: 6px;
+    }
+    
+    code {
+      background-color: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    
+    /* Alerts styling */
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid;
+    }
+    
+    .alert-note {
+      background-color: #eff6ff;
+      border-left-color: #3b82f6;
+      color: #1e3a8a;
+    }
+    
+    .alert-tip {
+      background-color: #f0fdf4;
+      border-left-color: #22c55e;
+      color: #14532d;
+    }
+    
+    .alert-important {
+      background-color: #fffbeb;
+      border-left-color: #f59e0b;
+      color: #78350f;
+    }
+    
+    blockquote {
+      border-left: 4px solid #cbd5e1;
+      padding-left: 16px;
+      margin-left: 0;
+      color: #64748b;
+      font-style: italic;
+    }
+    
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+        color: #000000;
+      }
+      .print-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .no-print-zone {
+        display: none !important;
+      }
+      h1, h2 {
+        page-break-after: avoid;
+      }
+      tr, pre, blockquote, .alert {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print-zone">
+    <button class="btn-print" onclick="window.print()">🖨️ 인쇄하기</button>
+  </div>
+  <div class="print-container">
+    <h1>🔬 영어 학습 플랫폼 훈련 프로그램 완전 해부 보고서</h1>
+
+<blockquote><strong>분석 소스</strong>: 영상 캡처 (박서준[9]) + 스크린샷 2장 (김민준[2])  </blockquote>
+<blockquote><strong>분석 일시</strong>: 2026-06-13  </blockquote>
+<blockquote><strong>발견된 훈련 프로그램</strong>: 총 <strong>23개</strong> (단어 5종 + 문장 10종 + 발음/녹화 8종)</blockquote>
+<ul><li>--</li>
+
+<h2>📸 분석 기반 원본 스크린샷</h2>
+
+<pre><code>`carousel
+![단어 훈련법 화면 — 하단에 5개 훈련 버튼이 배치된 상태](C:/Users/HJY/.gemini/antigravity-ide/brain/f533be05-13ad-43f2-8cb9-d0269fa21219/media__1781330464763.png)
+&lt;!-- slide --&gt;
+![문장 훈련법 화면 — 하단에 10개 훈련 버튼이 빽빽하게 배치된 상태](C:/Users/HJY/.gemini/antigravity-ide/brain/f533be05-13ad-43f2-8cb9-d0269fa21219/media__1781330420721.png)
+&lt;!-- slide --&gt;
+![발음/녹화 훈련법 화면 — 영상에서 캡처된 박서준 학생의 훈련과정](C:/Users/HJY/.gemini/antigravity-ide/brain/f533be05-13ad-43f2-8cb9-d0269fa21219/screenshot_full_layout.png)</code></pre>`
+<li>--</li>
+
+<h2>플랫폼 훈련 체계 전체 구조도</h2>
+
+<p>이 플랫폼은 상단의 <strong>P·W·R·S 토글 버튼</strong>에 의해 하단 훈련 버튼 영역이 전환되는 구조입니다.</p>
+
+<pre><code>mermaid
+graph TD
+    A["P·W·R·S 토글 스위치"] --&gt; B["W: 단어 훈련법&lt;br/&gt;(5개 프로그램)"]
+    A --&gt; C["S: 문장 훈련법&lt;br/&gt;(10개 프로그램)"]
+    A --&gt; D["P: 발음/녹화 훈련법&lt;br/&gt;(8개 프로그램)"]
+    A --&gt; E["R: 읽기/독해 훈련법&lt;br/&gt;(추정, 미확인)"]</code></pre>
+<li>--</li>
+
+<h1>🅰 단어 훈련법 (Word Training) — 5개 프로그램</h1>
+
+<blockquote>상단 <code>W</code> 토글 활성화 시 하단에 표시되는 훈련 버튼들</blockquote>
+<li>--</li>
+
+<h2>W-1. 알스파닉스프로 (슬롯 1)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>알스파닉스프로</code></td></tr><tr><td><strong>카테고리</strong></td><td>단어 훈련의 전단계 (Pre-Word Foundation)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+영어 문자(알파벳)와 소리의 대응 규칙(<strong>파닉스, Phonics</strong>)을 체득하여, 처음 보는 단어도 발음 규칙을 적용해 스스로 읽어낼 수 있는 <strong>읽기 독립성(Reading Independence)</strong>을 확보한다. 단어 훈련의 모든 것이 시작되는 기초 중의 기초.
+
+<h3>📖 사용법</h3>
+1. 강사가 학생에게 파닉스 코스를 배정
+2. 학생이 <code>알스파닉스프로</code> 버튼을 클릭하여 훈련 진입
+3. 알파벳 각 문자의 기본 음가(Letter Sound) 학습 → 자음+모음 결합(CVC: cat, dog) → 이중자음(Blend: bl, cr) → 이중모음(Digraph: sh, th) 순서로 단계적 진행
+4. 각 단계에서 <strong>소리를 듣고 → 따라 읽고 → 해당 음가가 포함된 단어를 맞추는</strong> 3단계 사이클
+
+<h3>💎 몰입 디테일</h3>
+<li>"프로(Pro)"라는 명칭으로 학생에게 <strong>"나는 프로 과정을 하고 있다"</strong>는 성취감 프레이밍</li>
+<li>파닉스 완료 후 바로 단어 훈련(키워드 암기)으로 자연스럽게 연결되는 레벨업 파이프라인</li>
+<li>--</li>
+
+<h2>W-2. 키워드 암기훈련 (슬롯 2)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>키워드 암기훈련</code></td></tr><tr><td><strong>카테고리</strong></td><td>단어 첫 노출 및 초기 인식 (Initial Exposure)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+새로운 단어를 처음 접하는 학생이 영단어의 <strong>형태(스펠링)와 핵심 의미(키워드)</strong>를 시각적으로 연결하는 초기 각인(Imprinting) 단계. 이 단계에서는 완벽한 암기가 아니라 <strong>"이런 단어가 있구나, 대충 이런 뜻이구나"</strong>라는 인식 수준의 학습을 목표로 한다.
+
+<h3>📖 사용법</h3>
+1. 선택된 Unit의 단어 목록이 화면에 순차적으로 표시
+2. 영단어 + 한글 뜻(키워드)이 함께 노출되며 학생이 이를 읽고 기억
+3. 플래시카드 형태로 넘기면서 전체 단어를 1회 통과
+4. 통과 완료 시 다음 단계(의미보고 영어단어쓰기 등)로 진행 가능
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>정보 부하 최소화</strong>: 첫 노출이므로 단어+뜻만 보여주고, 예문이나 파생어 등 부가 정보는 제외하여 인지 과부하 방지</li>
+<li>이 단계를 건너뛰고 바로 테스트로 가면 실패율이 너무 높아 학습 동기가 꺾이므로, <strong>반드시 먼저 거쳐야 하는 "워밍업 게이트"</strong> 역할</li>
+<li>--</li>
+
+<h2>W-3. 의미보고 영어단어쓰기 (슬롯 3)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>의미보고 영어단어쓰기</code></td></tr><tr><td><strong>카테고리</strong></td><td>능동적 인출 - 쓰기형 (Active Recall - Writing)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+한글 뜻(의미)을 보고 영어 단어를 <strong>키보드로 직접 타이핑</strong>하여 스펠링까지 정확하게 인출하는 훈련. 인지심리학의 <strong>'생성 효과(Generation Effect)'</strong> — 단순히 보거나 고르는 것보다 직접 생성(쓰기)할 때 기억 정착률이 극대화된다는 원리를 적용.
+
+<h3>📖 사용법</h3>
+1. 화면에 한글 뜻이 표시됨 (예: <code>풍부한</code>)
+2. 학생이 입력 필드에 영어 단어를 직접 타이핑 (예: <code>abundant</code>)
+3. Enter 키로 제출 → 즉시 정답/오답 피드백
+4. 오답 시 정답 영단어가 붉은색으로 표시되며 다음 문제로 이동
+5. 전체 Unit 완료 후 정답률(%) 기록
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>타이핑 행위 자체의 운동 기억(Motor Memory) 효과</strong>: 손가락으로 스펠링을 치는 행위가 시각적 암기에 추가적인 기억 경로를 형성</li>
+<li>오답 시 <strong>정답을 즉시 보여줌으로써 "틀렸을 때가 가장 학습 효과가 높다"</strong>는 원리 활용 (Desirable Difficulty)</li>
+<li>--</li>
+
+<h2>W-4. 의미보고 영어단어찾기 (슬롯 4)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>의미보고 영어단어찾기</code></td></tr><tr><td><strong>카테고리</strong></td><td>능동적 인출 - 선택형 (Active Recall - Multiple Choice)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+한글 뜻을 보고 <strong>4개의 영어 단어 선택지</strong> 중에서 정답을 골라내는 재인(Recognition) 기반 인출 훈련. W-3(쓰기)보다 난이도가 낮아서 <strong>W-3에서 좌절한 학생이 성공 경험을 쌓을 수 있는 보조 루트</strong>.
+
+<h3>📖 사용법</h3>
+1. 화면에 한글 뜻이 표시됨 (예: <code>풍부한</code>)
+2. 4개의 영어 단어 보기가 버튼 형태로 제시 (예: <code>abundant</code>, <code>abstract</code>, <code>absorb</code>, <code>abuse</code>)
+3. 학생이 정답 버튼 클릭 → 즉시 피드백
+4. 전체 Unit 완료 후 정답률 기록
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>선택형의 심리적 안정감</strong>: "쓰기"가 어려운 학생도 보기만 보면 "아, 이거였지!" 하고 떠올릴 수 있어 <strong>성공률이 높아지고 자기효능감 유지</strong></li>
+<li>W-3(쓰기)과 W-4(찾기)를 <strong>짝으로 운용</strong>하여: 먼저 찾기(쉬운)로 감을 잡고 → 쓰기(어려운)로 심화하는 <strong>스캐폴딩(Scaffolding) 학습 경로</strong> 구성 가능</li>
+<li>--</li>
+
+<h2>W-5. 의미보고 영어철자쓰기 (슬롯 5)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>의미보고 영어철자쓰기</code></td></tr><tr><td><strong>카테고리</strong></td><td>최고 난이도 인출 - 철자 정밀 훈련 (Precision Spelling)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+한글 뜻을 보고 영어 단어의 <strong>철자(Spelling)를 한 글자씩 정확하게 입력</strong>하는 최고 난이도 인출 훈련. W-3(영어단어쓰기)과 유사하지만, <strong>한 글자라도 틀리면 오답 처리</strong>되는 철자 정밀도 특화 모드.
+
+<h3>📖 사용법</h3>
+1. 한글 뜻 표시 (예: <code>풍부한</code>)
+2. 영단어의 글자 수만큼 빈칸(언더스코어)이 표시됨 (예: <code>_ _ _ _ _ _ _ _</code> = 8칸)
+3. 학생이 한 글자씩 순서대로 입력: <code>a</code> → <code>b</code> → <code>u</code> → <code>n</code> → <code>d</code> → <code>a</code> → <code>n</code> → <code>t</code>
+4. 중간에 틀리면 즉시 피드백 + 해당 위치에 정답 글자 표시
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>글자 수 힌트(언더스코어 개수)</strong>: 학생이 "몇 글자짜리 단어다"라는 힌트를 받으므로 완전 백지 상태보다 인지 부담 감소</li>
+<li><strong>한 글자씩 진행하는 게이밍 요소</strong>: 타자 게임과 유사한 즉각적 한 글자 단위 피드백이 <strong>게임적 몰입감(Flow State)</strong>을 유발</li>
+<li>W 시리즈 중 <strong>최종 보스(Final Boss)</strong> 포지션 — 이것을 통과하면 해당 단어는 완전 체득</li>
+<li>--</li>
+
+<h1>🅱 문장 훈련법 (Sentence Training) — 10개 프로그램</h1>
+
+<blockquote>상단 <code>S</code> 토글 활성화 시 하단에 표시되는 훈련 버튼들</blockquote>
+<li>--</li>
+
+<h2>S-1. 음성인식 에코리딩 (슬롯 1)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>음성인식 에코리딩</code></td></tr><tr><td><strong>카테고리</strong></td><td>청각-발화 연동 학습 (Echo Method)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+원어민 TTS 음성을 듣고(Input) → 학생이 즉시 따라 읽으면(Output) → 음성인식(STT)이 학생의 발음을 실시간 분석하는 <strong>에코(Echo) 학습법</strong>. 문장의 억양, 리듬, 발음을 원어민과 동일하게 따라하면서 <strong>소리로 문장 구조를 체득</strong>한다.
+
+<h3>📖 사용법</h3>
+1. 시스템이 영어 문장을 원어민 음성(TTS)으로 재생
+2. 재생이 끝나면 자동으로 마이크 활성화 (녹음 대기)
+3. 학생이 들은 대로 따라 읽음
+4. 음성인식 엔진이 학생의 발음을 텍스트로 변환 → 원문과 비교
+5. 발음 정확도(%) 및 틀린 부분 하이라이트 표시
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"에코(메아리)"라는 직관적 네이밍</strong>: 학생이 "나는 메아리처럼 따라하는 훈련을 하고 있다"고 즉시 이해</li>
+<li><strong>듣기 → 말하기의 1:1 즉각 반복</strong>: 문장이 끝나자마자 바로 따라 말해야 하므로 <strong>집중력 유지를 강제</strong></li>
+<li>개별 단어가 아닌 <strong>문장 전체의 억양 흐름(Prosody)</strong>을 체득하는 데 특화</li>
+<li>--</li>
+
+<h2>S-2. 알랑말랑 문장분석 (슬롯 2)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>알랑말랑 문장분석</code></td></tr><tr><td><strong>카테고리</strong></td><td>메타인지 기반 자기 진단 (Metacognitive Self-Assessment)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+학생이 문장을 보고 <strong>"나는 이 문장을 아는가, 모르는가?"를 스스로 판단</strong>하는 메타인지(Metacognition) 훈련. "알 것 같기도 하고 모를 것 같기도 한(알랑말랑한)" 애매한 문장들을 정밀하게 분류하여, <strong>진짜 모르는 문장만 집중 공략</strong>할 수 있도록 학습 범위를 좁혀준다.
+
+<h3>📖 사용법</h3>
+1. 영어 문장이 화면에 표시
+2. 학생이 <strong>"안다 / 모른다 / 알랑말랑"</strong> 중 하나를 선택
+3. "안다"로 분류한 문장은 건너뛰고, "모른다"와 "알랑말랑"만 다시 출제
+4. 반복 사이클을 통해 모든 문장이 "안다"로 전환될 때까지 진행
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"알랑말랑"이라는 재미있는 네이밍</strong>: 딱딱한 학습 용어 대신 <strong>학생 친화적 언어</strong>로 심리적 장벽을 낮춤</li>
+<li><strong>자기 판단의 주체성 부여</strong>: 시스템이 일방적으로 테스트하는 게 아니라 학생이 스스로 "나는 이걸 안다/모른다"를 선언하므로 <strong>학습에 대한 주인의식(Ownership)</strong> 형성</li>
+<li>인지심리학의 <strong>'판단-학습 효과(Judgment of Learning)'</strong>: 자기가 아는지 모르는지 판단하는 행위 자체가 기억 강화에 기여</li>
+<li>--</li>
+
+<h2>S-3. One Pick Logic 리딩 (슬롯 3)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>One Pick Logic 리딩</code></td></tr><tr><td><strong>카테고리</strong></td><td>논리적 독해 훈련 (Logical Reading Comprehension)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+문장 또는 짧은 지문을 읽고, <strong>핵심 논리(주제문, 요지, 인과관계 등)를 "딱 하나(One Pick)"만 정확히 집어내는</strong> 논리적 독해 훈련. 수능/내신에서 "글의 주제로 가장 적절한 것을 고르시오" 유형에 직결되는 실전 대비 프로그램.
+
+<h3>📖 사용법</h3>
+1. 영어 문장 또는 짧은 지문이 화면에 표시
+2. 핵심 키워드나 주제문이 무엇인지 묻는 질문 제시
+3. 4~5개의 선택지 중 <strong>가장 적절한 하나(One Pick)</strong>를 선택
+4. 정답/오답 피드백 + 왜 그것이 정답인지 Logic(근거) 설명 제공
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"One Pick"이라는 명확한 규칙</strong>: "딱 하나만 고르면 된다"는 심플한 규칙이 학생의 의사결정 부담을 줄임</li>
+<li><strong>Logic 설명 피드백</strong>: 단순히 맞았다/틀렸다가 아니라 <strong>"왜 이것이 정답인가"</strong>의 논리 해설을 제공하여 사고력 발달에 기여</li>
+<li>--</li>
+
+<h2>S-4. Z키 영작훈련 (슬롯 4)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>Z키 영작훈련</code></td></tr><tr><td><strong>카테고리</strong></td><td>어순 배열 기반 영작 (Word Order Composition)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+한글 해석을 보고 영어 문장을 작성하되, <strong>Z키를 누르면 힌트(단어 조각)가 제공</strong>되는 단계적 영작 훈련. 완전 백지 영작의 높은 진입 장벽을 낮추면서도, 영어 어순 감각을 체득하게 하는 <strong>스캐폴딩 영작법</strong>.
+
+<h3>📖 사용법</h3>
+1. 한글 해석이 화면에 표시 (예: <code>나는 매일 학교에 걸어서 간다</code>)
+2. 학생이 영어 문장을 직접 타이핑 시도
+3. 막히면 <strong>Z키를 누를 때마다</strong> 단어 힌트가 하나씩 순서대로 제공 (예: <code>I</code> → <code>walk</code> → <code>to</code> → ...)
+4. 힌트를 많이 쓸수록 점수 감점 → 힌트 없이 완성하면 만점
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"Z키" = 구원의 버튼</strong>: 학생이 완전히 막혔을 때 포기하지 않고 <strong>Z키 하나만 누르면 살짝 도움을 받을 수 있다</strong>는 심리적 안전망</li>
+<li><strong>게이미피케이션 요소</strong>: Z키 사용 횟수에 따라 점수가 차등 부여되므로 "이번엔 Z키 안 쓰고 해보자!"라는 <strong>자발적 도전 동기 유발</strong></li>
+<li><strong>단계적 힌트 공개(Progressive Disclosure)</strong>: 한 번에 전체 답을 보여주는 것이 아니라 한 단어씩 공개하므로 <strong>부분적 성공 경험 반복</strong> → 자기효능감 유지</li>
+<li>--</li>
+
+<h2>S-5. 지문보고 해석쓰기 (슬롯 5)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>지문보고 해석쓰기</code></td></tr><tr><td><strong>카테고리</strong></td><td>영→한 번역 훈련 (Translation Practice)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+영어 지문(문장)을 보고 <strong>한국어 해석을 직접 작성</strong>하는 번역 훈련. 학교 내신에서 "다음 문장을 해석하시오" 서술형 문제에 대비하며, 동시에 <strong>영어 문장의 구조를 한국어로 풀어내는 독해력</strong>을 기른다.
+
+<h3>📖 사용법</h3>
+1. 영어 문장이 화면 상단에 표시
+2. 하단의 입력 필드에 학생이 한국어 해석을 직접 타이핑
+3. 제출 후 모범 해석과 비교 → 핵심 키워드 일치 여부로 정답 판정
+4. 전체 지문 해석 완료 시 정답률 기록
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>한국어로 쓰는 행위</strong>: 영어만 보다가 한국어를 쓰게 되면 <strong>언어 전환(Code Switching)</strong> 효과로 뇌가 활성화</li>
+<li>번역의 정답이 하나가 아니므로, <strong>핵심 키워드 매칭</strong> 방식으로 유연한 채점 → 학생의 창의적 표현을 허용</li>
+<li>--</li>
+
+<h2>S-6. 한글을 영어로 표현(핵) (슬롯 6)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>한글을 영어로 표현(핵)</code></td></tr><tr><td><strong>카테고리</strong></td><td>한→영 핵심 영작 (Core Reverse Translation)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+한글 해석을 보고 <strong>영어 문장 전체를 직접 영작</strong>하는 최고 난이도 문장 훈련. S-4(Z키 영작)에서 힌트를 사용했다면, 이 모드는 <strong>힌트 없이 100% 자력으로 영작</strong>해야 한다. 버튼 이름의 "(핵)"은 "핵심(Core)"을 의미하며, <strong>이 프로그램이 문장 훈련의 최종 관문</strong>임을 명시.
+
+<h3>📖 사용법</h3>
+1. 한글 해석이 화면에 표시 (예: <code>그는 매일 아침 조깅을 한다</code>)
+2. 학생이 영어 문장을 <strong>완전히 스스로 타이핑</strong> (힌트 없음)
+3. 제출 후 정답 문장과 비교 → 정답/오답 피드백
+4. 단어 순서, 시제, 관사 등 세부 문법까지 채점
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"(핵)"이라는 라벨</strong>: "이건 핵심 중의 핵심이다"라는 <strong>중요도 시그널</strong>이 학생에게 긴장감을 부여</li>
+<li>S-5(영→한 해석)의 역방향 훈련으로, 두 프로그램이 짝을 이뤄 <strong>양방향 번역 능력</strong>을 완성</li>
+<li>힌트가 없으므로 실패율이 높지만, 그만큼 <strong>성공했을 때의 성취감이 극대화</strong></li>
+<li>--</li>
+
+<h2>S-7. 그래머 체크업 (슬롯 7)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>그래머 체크업</code></td></tr><tr><td><strong>카테고리</strong></td><td>문법 정확성 검증 (Grammar Accuracy Check)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+문장 속에 포함된 <strong>문법 오류를 찾아내고 수정</strong>하는 문법 점검 훈련. 수능/내신의 "어법상 틀린 것을 고르시오" 유형에 직결. 단순 문법 규칙 암기가 아닌, <strong>실제 문장 맥락 속에서 문법을 판별하는 응용력</strong>을 기른다.
+
+<h3>📖 사용법</h3>
+1. 문법적으로 올바른 문장과 틀린 문장이 혼재된 목록 제시
+2. 학생이 각 문장의 문법 정오를 판단 (맞다/틀리다)
+3. 틀린 문장의 경우, 어떤 부분이 왜 틀렸는지 선택 또는 서술
+4. 정답 해설 + 관련 문법 규칙 설명 제공
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"체크업"이라는 의료적 메타포</strong>: "건강 검진"처럼 내 문법 실력을 점검한다는 친근한 프레이밍</li>
+<li><strong>틀린 문장을 찾는 행위 자체</strong>가 학습: 정답인 문장을 확인하는 것보다 오류를 찾는 과정에서 문법 규칙이 더 강하게 각인 (Error Detection Effect)</li>
+<li>--</li>
+
+<h2>S-8. 10회-반복읽기 (슬롯 8)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>10회-반복읽기</code></td></tr><tr><td><strong>카테고리</strong></td><td>무한 반복을 통한 문장 체화 (Repetitive Reading Drill)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+동일한 문장을 <strong>정확히 10회 반복하여 소리 내어 읽으며</strong> 문장 구조와 어휘를 무의식적으로 체득한다. 언어 교육학의 <strong>'암시적 학습(Implicit Learning)'</strong> 원리 — 의식적으로 외우려 하지 않아도 충분히 반복 노출되면 자연스럽게 체득된다.
+
+<h3>📖 사용법</h3>
+1. 영어 문장이 화면에 표시
+2. 학생이 문장을 소리 내어 읽으면 음성인식으로 1회 읽기 완료 인정
+3. 같은 문장을 10회 반복 → 카운터가 1 → 2 → ... → 10으로 증가
+4. 10회 완료 시 다음 문장으로 자동 이동
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>10회라는 명확한 숫자 목표</strong>: "언제 끝나는지 모르는 무한 반복"이 아니라 <strong>"딱 10번만!"</strong>이라는 종료 조건이 명시되어 학생의 인내 한계를 관리</li>
+<li><strong>카운터의 시각적 진행</strong>: 1→2→...→10으로 올라가는 숫자가 <strong>진행 바(Progress Bar)</strong> 역할을 하며 완료에 대한 기대감 형성</li>
+<li>10회라는 횟수는 인지심리학에서 <strong>단기→장기 기억 전환에 필요한 최소 반복 횟수</strong>로 알려진 경험적 수치와 일치</li>
+<li>--</li>
+
+<h2>S-9. 틀린단어 수정하기 (슬롯 9)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>틀린단어 수정하기</code></td></tr><tr><td><strong>카테고리</strong></td><td>오류 교정 기반 어휘 학습 (Error Correction Vocabulary)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+문장 속에 <strong>의도적으로 틀린 단어가 삽입</strong>되어 있고, 학생이 이를 찾아서 올바른 단어로 수정하는 훈련. 문맥 속에서 단어의 적절성을 판단하는 <strong>맥락적 어휘력(Contextual Vocabulary)</strong>을 기른다.
+
+<h3>📖 사용법</h3>
+1. 영어 문장이 표시되나, 일부 단어가 일부러 틀려 있음 (예: <code>I go to school by _train_ yesterday</code> → <code>went</code>가 맞음)
+2. 학생이 틀린 단어를 클릭하여 선택
+3. 올바른 단어를 입력 또는 선택
+4. 정답/오답 피드백 + 해설
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>"틀린 걸 찾는다"는 탐정 게임적 요소</strong>: 수동적으로 읽기만 하는 것이 아니라 <strong>능동적으로 오류를 사냥</strong>하는 행위가 몰입감 유발</li>
+<li>단순 어휘 암기와 달리 <strong>문장 맥락 안에서 단어를 판별</strong>하므로, 실제 시험 상황과 유사한 고차원 사고력 훈련</li>
+<li>--</li>
+
+<h2>S-10. 문장완성하기 (슬롯 10)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>문장완성하기</code></td></tr><tr><td><strong>카테고리</strong></td><td>빈칸 채우기 기반 문장 구성 (Sentence Completion / Cloze Test)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+문장의 일부가 빈칸(Blank)으로 처리되어 있고, 학생이 <strong>빈칸에 들어갈 적절한 단어나 구를 채워 넣어</strong> 문장을 완성하는 훈련. 수능/내신의 "빈칸에 들어갈 말로 가장 적절한 것을 고르시오" 유형에 직결.
+
+<h3>📖 사용법</h3>
+1. 영어 문장이 표시되나 핵심 부분이 <code>______</code>으로 비어 있음
+2. 학생이 빈칸에 들어갈 단어/구를 직접 입력 또는 선택
+3. 정답/오답 피드백
+4. 단계별 난이도: 쉬운 빈칸(단순 단어) → 어려운 빈칸(숙어, 접속사, 관계대명사 등)
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>빈칸의 전략적 배치</strong>: 접속사, 관계사, 핵심 동사 등 <strong>출제 빈도가 높은 문법 포인트에 빈칸</strong>을 배치하여 시험 대비 효율 극대화</li>
+<li>빈칸이 하나가 아니라 여러 개인 경우, <strong>앞에서 채운 답이 뒤 빈칸의 문맥 힌트</strong>가 되는 연쇄적 사고 유도</li>
+<li>--</li>
+
+<h1>🅿 발음/녹화 훈련법 (Pronunciation/Recording Training) — 8개 프로그램</h1>
+
+<blockquote>상단 <code>P</code> 토글 활성화 시 하단에 표시되는 훈련 버튼들  </blockquote>
+<blockquote>(영상 캡처: 박서준[9] 학생 화면에서 확인)</blockquote>
+<li>--</li>
+
+<h2>P-1. 알스파닉스프로 (슬롯 1)</h2>
+
+<p>W-1과 동일. 단어/발음 양쪽에 공통으로 배치된 기초 프로그램.<br><li>--</li></p>
+
+<h2>P-2. 동영상 녹화훈련-1M (슬롯 2)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>동영상 녹화훈련-1M</code></td></tr><tr><td><strong>카테고리</strong></td><td>발음 녹화 반복 학습 - 1회독 (1 Mastery Round)</td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+단어/문장을 TTS로 듣고 → 학생이 따라 발음하면서 <strong>녹화(녹음)</strong>하는 과정을 <strong>1회(1M = 1 Mastery)</strong> 통과. 첫 번째 발음 노출 및 입 풀기 단계.
+
+<h3>📖 사용법</h3>
+1. 시스템이 단어를 화면에 표시 + TTS 원어민 음성 재생
+2. 자동으로 마이크 활성화, 학생이 따라 발음
+3. 녹화 저장 → 다음 단어로 자동 진행
+4. Unit 전체 단어를 1회 통과하면 완료
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>녹화 = 적당한 긴장감</strong>: "내 목소리가 녹음되고 있다"는 사실이 자연스러운 집중 유도</li>
+<li>1M은 가벼운 워밍업이므로 <strong>부담 없이 시작</strong> 가능</li>
+<li>--</li>
+
+<h2>P-3. 동영상 녹화훈련-4M (슬롯 3)</h2>
+
+<h3>🎯 목표</h3>
+동일 단어를 <strong>4회 반복 녹화(4 Mastery)</strong>. 에빙하우스 망각곡선의 첫 번째 복습 포인트(24시간 이내)에 대응하는 반복 학습 단계.
+
+<h3>📖 사용법</h3>
+P-2와 동일하나 Unit 전체를 <strong>4바퀴 반복</strong>. 매 라운드마다 학생의 발음 정확도가 향상되는 것을 시스템이 추적.
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>라운드 카운터(1/4 → 2/4 → 3/4 → 4/4)</strong>: 진행 상황이 명시되어 "곧 끝난다"는 기대감 유지</li>
+<li>--</li>
+
+<h2>P-4. 영어다이보고 의미찾기 (슬롯 4)</h2>
+
+<h3>🎯 목표</h3>
+영어 단어를 보고 <strong>한글 의미를 능동적으로 인출(Recall)</strong>하는 훈련. 시각 기반 영→한 방향의 인출 연습.
+
+<h3>📖 사용법</h3>
+1. 영어 단어가 화면에 표시 (예: <code>abundant</code>)
+2. 4개의 한글 뜻 선택지 제시
+3. 정답 선택 → 즉시 피드백
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>즉각 피드백 루프</strong>: 틀린 순간 바로 정답을 보여줘 불쾌감 최소화, 학습 리듬 유지</li>
+<li>--</li>
+
+<h2>P-5. 의미보고 영어다이찾기 (슬롯 5)</h2>
+
+<h3>🎯 목표</h3>
+P-4의 <strong>역방향</strong> — 한글 뜻을 보고 영어 단어를 인출. 양방향 연상(Bidirectional Association) 완성.
+
+<h3>📖 사용법</h3>
+P-4와 역방향으로 동일.
+
+<h3>💎 몰입 디테일</h3>
+<li>P-4 → P-5 순차 학습으로 <strong>"먼저 쉬운 방향(영→한) → 어려운 방향(한→영)"</strong> 자연스러운 난이도 상승</li>
+<li>--</li>
+
+<h2>P-6. 음성인 듣고 의미찾기 (슬롯 6)</h2>
+
+<h3>🎯 목표</h3>
+시각 정보 <strong>완전 차단</strong>. 오직 <strong>TTS 음성만 듣고</strong> 한글 의미를 맞추는 순수 리스닝 인출 훈련. 영어 듣기 시험(수능 듣기평가 등) 대비.
+
+<h3>📖 사용법</h3>
+1. 화면에 단어 텍스트가 <strong>표시되지 않음</strong>
+2. TTS 음성만 재생 (예: 원어민 발음으로 "abundant")
+3. 4개의 한글 뜻 선택지에서 정답 선택
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>감각 차단(Sensory Deprivation) 기법</strong>: 시각을 끄고 청각만 켜서 <strong>귀의 집중도를 극대화</strong></li>
+<li>게임의 "블라인드 모드"와 유사한 도전적 요소</li>
+<li>--</li>
+
+<h2>P-7. 동영상 녹화훈련-7M (슬롯 7)</h2>
+
+<h3>🎯 목표</h3>
+<strong>7회 반복 녹화</strong>로 장기 기억 완전 정착 단계. 1M→4M→7M 누적 반복으로 <strong>단어가 입에 자동으로 붙는 수준</strong>까지 도달.
+
+<h3>💎 몰입 디테일</h3>
+<li>"7회"라는 숫자는 밀러의 매직넘버(7±2)와 일치하여 <strong>인지적으로 관리 가능한 최대 반복 단위</strong></li>
+<li>이 단계를 완료하면 "나는 이 단어를 완전히 정복했다"는 <strong>마스터리(Mastery) 감각</strong> 부여</li>
+<li>--</li>
+
+<h2>P-8. 동영상 녹화훈련-4T (슬롯 8)</h2>
+
+<p></p>
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>버튼 라벨</strong></td><td><code>동영상 녹화훈련-4T</code></td></tr><tr><td><strong>T = Test (시험)</strong></td><td></td></tr></tbody></table>
+
+<h3>🎯 목표</h3>
+반복(M)이 아닌 <strong>시험(T = Test)</strong>. 4회의 시험을 통해 발음 정확도를 <strong>검증</strong>하는 최종 검증 단계. 연습과 시험을 명시적으로 분리하여 <strong>"지금은 진짜 시험이다"</strong>라는 모드 전환을 인식시킨다.
+
+<h3>📖 사용법</h3>
+1. 단어가 화면에 표시되고 TTS 재생
+2. 학생이 발음 → 음성인식으로 정확도 채점
+3. 4번의 시험에서 <strong>각각 정답률이 기록</strong>됨
+4. 4회 모두 일정 기준(예: 80%) 이상이면 합격
+
+<h3>💎 몰입 디테일</h3>
+<li><strong>M(연습)과 T(시험)의 분리</strong>: "연습 때는 편하게, 시험 때는 진지하게"라는 심리적 모드 전환으로 <strong>실전 감각 배양</strong></li>
+<li>4회 시험이라는 복수 기회가 "한 번 틀려도 다음에 만회할 수 있다"는 <strong>심리적 안전망</strong> 제공</li>
+<li>--</li>
+
+<h1>📊 전체 훈련 체계 종합 매트릭스</h1>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<table><thead><tr><th>#</th><th>훈련명</th><th>카테고리</th><th>감각</th><th>난이도</th><th>핵심 학습 원리</th></tr></thead><tbody><tr><td>W-1</td><td>알스파닉스프로</td><td>단어</td><td>👁️👂</td><td>★☆☆☆☆</td><td>파닉스(음가 규칙)</td></tr><tr><td>W-2</td><td>키워드 암기훈련</td><td>단어</td><td>👁️</td><td>★★☆☆☆</td><td>초기 각인(Imprinting)</td></tr><tr><td>W-3</td><td>의미보고 영어단어쓰기</td><td>단어</td><td>👁️✍️</td><td>★★★★☆</td><td>생성 효과(Generation Effect)</td></tr><tr><td>W-4</td><td>의미보고 영어단어찾기</td><td>단어</td><td>👁️</td><td>★★★☆☆</td><td>재인 기반 인출(Recognition)</td></tr><tr><td>W-5</td><td>의미보고 영어철자쓰기</td><td>단어</td><td>👁️✍️</td><td>★★★★★</td><td>철자 정밀 운동 기억</td></tr><tr><td>S-1</td><td>음성인식 에코리딩</td><td>문장</td><td>👂🗣️</td><td>★★☆☆☆</td><td>에코 학습법(Shadow Reading)</td></tr><tr><td>S-2</td><td>알랑말랑 문장분석</td><td>문장</td><td>👁️🧠</td><td>★★★☆☆</td><td>메타인지(JOL)</td></tr><tr><td>S-3</td><td>One Pick Logic 리딩</td><td>문장</td><td>👁️🧠</td><td>★★★★☆</td><td>논리적 독해(Critical Reading)</td></tr><tr><td>S-4</td><td>Z키 영작훈련</td><td>문장</td><td>👁️✍️</td><td>★★★☆☆</td><td>스캐폴딩 영작(Scaffolding)</td></tr><tr><td>S-5</td><td>지문보고 해석쓰기</td><td>문장</td><td>👁️✍️</td><td>★★★☆☆</td><td>영→한 번역 연습</td></tr><tr><td>S-6</td><td>한글을 영어로 표현(핵)</td><td>문장</td><td>👁️✍️</td><td>★★★★★</td><td>한→영 완전 영작(최종 보스)</td></tr><tr><td>S-7</td><td>그래머 체크업</td><td>문장</td><td>👁️🧠</td><td>★★★★☆</td><td>오류 탐지 효과(Error Detection)</td></tr><tr><td>S-8</td><td>10회-반복읽기</td><td>문장</td><td>👂🗣️</td><td>★★☆☆☆</td><td>암시적 학습(Implicit Learning)</td></tr><tr><td>S-9</td><td>틀린단어 수정하기</td><td>문장</td><td>👁️✍️</td><td>★★★☆☆</td><td>맥락적 어휘력(Context Vocab)</td></tr><tr><td>S-10</td><td>문장완성하기</td><td>문장</td><td>👁️✍️</td><td>★★★★☆</td><td>빈칸 추론(Cloze Test)</td></tr><tr><td>P-1</td><td>알스파닉스프로</td><td>발음</td><td>👁️👂</td><td>★☆☆☆☆</td><td>파닉스 (공통)</td></tr><tr><td>P-2</td><td>동영상 녹화훈련-1M</td><td>발음</td><td>👂🗣️</td><td>★★☆☆☆</td><td>1회독 발음 노출</td></tr><tr><td>P-3</td><td>동영상 녹화훈련-4M</td><td>발음</td><td>👂🗣️</td><td>★★★☆☆</td><td>4회 반복으로 단기 기억</td></tr><tr><td>P-4</td><td>영어다이보고 의미찾기</td><td>발음</td><td>👁️🧠</td><td>★★★☆☆</td><td>영→한 인출(Retrieval)</td></tr><tr><td>P-5</td><td>의미보고 영어다이찾기</td><td>발음</td><td>👁️🧠</td><td>★★★★☆</td><td>한→영 역방향 인출</td></tr><tr><td>P-6</td><td>음성인 듣고 의미찾기</td><td>발음</td><td>👂🧠</td><td>★★★★☆</td><td>청각 전용 인출(Auditory)</td></tr><tr><td>P-7</td><td>동영상 녹화훈련-7M</td><td>발음</td><td>👂🗣️</td><td>★★★★☆</td><td>7회 반복 장기 기억 정착</td></tr><tr><td>P-8</td><td>동영상 녹화훈련-4T</td><td>발음</td><td>👂🗣️</td><td>★★★★★</td><td>시험형 정확도 검증</td></tr></tbody></table>
+<li>--</li></ul>
+
+<h1>🧬 숨겨진 설계 철학 — 왜 이 순서인가?</h1>
+
+<h2>단어 훈련 경로 (W 시리즈)</h2>
+<pre><code>W-1 파닉스 (알파벳 소리 인식)
+ └→ W-2 키워드 암기 (첫 노출, 각인)
+     └→ W-4 영어단어찾기 (선택형, 쉬운 인출)
+         └→ W-3 영어단어쓰기 (타이핑, 중간 인출)
+             └→ W-5 영어철자쓰기 (한 글자씩, 최고 난이도)</code></pre>
+<strong>인식 → 각인 → 재인 → 회상 → 정밀 생성</strong> 순서로 인지 부하가 점진적 상승.
+
+<h2>문장 훈련 경로 (S 시리즈)</h2>
+<pre><code>S-8 10회-반복읽기 (반복 노출로 입에 붙이기)
+ └→ S-1 에코리딩 (듣고 따라 말하기)
+     └→ S-2 알랑말랑 (아는지 모르는지 자기 진단)
+         └→ S-9 틀린단어 수정 (문맥 속 어휘 판별)
+             └→ S-10 문장완성 (빈칸 추론)
+                 └→ S-3 One Pick Logic (핵심 논리 파악)
+                     └→ S-5 해석쓰기 (영→한)
+                         └→ S-4 Z키 영작 (한→영, 힌트 있음)
+                             └→ S-6 영어로 표현(핵) (한→영, 힌트 없음)
+                                 └→ S-7 그래머 체크업 (문법 정밀 검증)</code></pre>
+<strong>수동적 반복 → 자기 진단 → 맥락 판별 → 독해 → 번역 → 영작 → 문법 검증</strong> 순서로 고차원 사고력이 점진적 요구됨.
+
+  </div>
+</body>
+</html>

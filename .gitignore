@@ -1,0 +1,25 @@
+# 의존성
+node_modules/
+.next/
+dist/
+
+# 환경변수
+.env
+.env.local
+.env.*.local
+
+# OS 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# 빌드 캐시
+*.tsbuildinfo
+
+# 로그
+*.log
+npm-debug.log*
